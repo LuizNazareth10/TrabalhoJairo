@@ -1,0 +1,18 @@
+
+digraph D {
+  rankdir=LR;
+  graph [fontname="Helvetica"];
+  node  [shape=box, style="rounded,filled", fillcolor="#ecfeff", fontname="Helvetica"];
+  edge  [color="#334155", fontname="Helvetica"];
+
+  users [label="users\n(roles, dados do usuário)"];
+  listings [label="listings\n(embed rooms[], amenities[]\nlocation GeoJSON)"];
+  bookings [label="bookings\n(userId, listingId, roomId,\ndatas, totalPrice)"];
+  promotions [label="promotions\n(scope city/bairro,\nregras e período)"];
+  reviews [label="reviews\n(userId, listingId,\nrating, comment)"];
+
+  users -> bookings [label="userId"];
+  listings -> bookings [label="listingId/roomId"];
+  listings -> reviews [label="listingId"];
+  promotions -> listings [label="aplicação por escopo", style=dashed];
+}

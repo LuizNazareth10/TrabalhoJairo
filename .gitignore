@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Dumps
+dump_airbnb/
+*.dump
+dumps/
+
+# Editor
+.vscode/
+.idea/

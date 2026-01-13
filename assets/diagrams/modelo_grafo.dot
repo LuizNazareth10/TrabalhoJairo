@@ -1,0 +1,50 @@
+
+digraph G {
+  rankdir=LR;
+  graph [fontname="Helvetica"];
+  node  [shape=box, style="rounded,filled", fillcolor="#eef2ff", fontname="Helvetica"];
+  edge  [color="#334155", fontname="Helvetica"];
+
+  subgraph cluster_users {
+    label="Usuários";
+    style="rounded,dashed";
+    color="#94a3b8";
+    User [label="User\n{id, name, roles}"];
+  }
+
+  subgraph cluster_listings {
+    label="Anúncios e Localização";
+    style="rounded,dashed";
+    color="#94a3b8";
+    Listing [label="Listing\n{id, title, type,\nlocation, basePrice}"];
+    Room [label="Room\n{id, name, price,\ncapacity}"];
+    Amenity [label="Amenity\n{name}"];
+    Neighborhood [label="Neighborhood\n{name}"];
+    City [label="City\n{name, state}"];
+  }
+
+  subgraph cluster_trans {
+    label="Transações e Avaliações";
+    style="rounded,dashed";
+    color="#94a3b8";
+    Booking [label="Booking\n{id, checkIn,\ncheckOut, totalPrice}"];
+    Review [label="Review\n{id, rating,\ncomment}"];
+    Promotion [label="Promotion\n{id, title,\ndiscountPct,\nstartDate,endDate}"];
+  }
+
+  User -> Listing [label="HOSTS"];
+  Listing -> Room [label="HAS_ROOM"];
+  Listing -> Amenity [label="HAS_AMENITY"];
+  Listing -> Neighborhood [label="IN_NEIGHBORHOOD"];
+  Neighborhood -> City [label="IN_CITY"];
+
+  User -> Booking [label="MADE_BOOKING"];
+  Booking -> Room [label="FOR_ROOM"];
+
+  User -> Review [label="WROTE"];
+  Review -> Listing [label="ABOUT_LISTING"];
+
+  Promotion -> Neighborhood [label="APPLIES_TO_NEIGHBORHOOD", style=dashed];
+  Promotion -> City [label="APPLIES_TO_CITY", style=dashed];
+  Promotion -> Listing [label="APPLIED_TO", style=dashed];
+}
